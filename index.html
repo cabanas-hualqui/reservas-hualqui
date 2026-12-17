@@ -1,0 +1,2382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cabañas y Equinoterapia Hualqui · Naturaleza, Eventos y Descanso</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --forest: #173326;
+      --forest-soft: #234937;
+      --moss: #3f6e52;
+      --sage: #8ab396;
+      --cream: #f7f4ec;
+      --paper: #fffdf9;
+      --sand: #e7e0cf;
+      --earth: #8c5a32;
+      --text: #243029;
+      --muted: #5c6b62;
+      --danger: #9e2a2b;
+      --danger-bg: #fdecec;
+      --ok-bg: #e7f3ec;
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --shadow-sm: 0 6px 20px rgba(23, 51, 38, 0.06);
+      --shadow-lg: 0 18px 45px rgba(23, 51, 38, 0.12);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--cream);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .brand-serif {
+      font-family: 'Fraunces', Georgia, serif;
+      letter-spacing: -0.01em;
+    }
+
+    .scroll-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--sage), var(--earth));
+      z-index: 200;
+      transition: width 0.1s linear;
+    }
+
+    nav {
+      background: rgba(23, 51, 38, 0.96);
+      backdrop-filter: blur(10px);
+      padding: 0.95rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo {
+      color: #ffffff;
+      font-size: 1.15rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo small {
+      display: block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--sage);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--sand);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--sage);
+    }
+
+    .nav-cta {
+      background: var(--moss);
+      color: #fff !important;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-weight: 600 !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--earth) !important;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      width: auto;
+      margin: 0;
+      padding: 0.45rem 0.75rem;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    #inicio {
+      position: relative;
+      min-height: 82vh;
+      max-width: 100%;
+      padding: 4rem 1.5rem;
+      background:
+        linear-gradient(180deg, rgba(16, 36, 27, 0.62) 0%, rgba(23, 51, 38, 0.76) 100%),
+        url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1400') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #ffffff;
+    }
+
+    .hero-content {
+      max-width: 800px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.35rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+      color: var(--cream);
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      line-height: 1.15;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-content p {
+      font-size: 1.12rem;
+      max-width: 660px;
+      margin: 0 auto 2rem;
+      color: #eef3ef;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.9rem 1.8rem;
+      background: var(--moss);
+      color: #ffffff;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.25s ease;
+    }
+
+    .btn:hover {
+      background: var(--forest-soft);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      color: #fff;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    section {
+      padding: 4.5rem 1.5rem;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 3rem;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--earth);
+      margin-bottom: 0.45rem;
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.45rem);
+      color: var(--forest);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .nosotros-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 1.6rem;
+      align-items: stretch;
+    }
+
+    .nosotros-card {
+      background: var(--paper);
+      padding: 1.35rem;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--sand);
+      text-align: center;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .nosotros-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .nosotros-img {
+      width: 100%;
+      height: 170px;
+      flex-shrink: 0;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background-color: var(--sand);
+      margin-bottom: 1rem;
+    }
+
+    .nosotros-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .nosotros-img img.img-piscina {
+      object-position: center 78%;
+    }
+
+    .icon {
+      font-size: 1.65rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .nosotros-card h3 {
+      color: var(--forest);
+      font-size: 1.2rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .nosotros-card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .equipamiento-grid {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 1rem;
+      align-items: stretch;
+    }
+
+    .equipamiento-item {
+      background: var(--paper);
+      border: 1px solid var(--sand);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      box-shadow: var(--shadow-sm);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .equipamiento-item strong {
+      color: var(--forest);
+      font-size: 0.96rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .equipamiento-item span {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    #promociones {
+      background: linear-gradient(180deg, rgba(231, 224, 207, 0.45) 0%, rgba(231, 224, 207, 0.2) 100%);
+      border-radius: 28px;
+      padding: 4.5rem 2rem;
+    }
+
+    .promo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 1.6rem;
+      align-items: stretch;
+    }
+
+    .promo-card {
+      background: var(--paper);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--sand);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .promo-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .promo-card.destacada {
+      border: 2px solid var(--moss);
+    }
+
+    .promo-tag {
+      display: inline-block;
+      align-self: flex-start;
+      background: #e6efe9;
+      color: var(--forest);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+
+    .promo-card.destacada .promo-tag {
+      background: var(--earth);
+      color: #fff;
+    }
+
+    .promo-card h3 {
+      color: var(--forest);
+      font-size: 1.35rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .promo-desc {
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin-bottom: 1rem;
+    }
+
+    .promo-precio {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 0.25rem;
+    }
+
+    .promo-precio small {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .promo-incluye {
+      list-style: none;
+      margin: 1rem 0 1.4rem;
+      border-top: 1px dashed var(--sand);
+      padding-top: 0.9rem;
+    }
+
+    .promo-incluye li {
+      font-size: 0.88rem;
+      color: var(--text);
+      margin-bottom: 0.45rem;
+      padding-left: 1.15rem;
+      position: relative;
+    }
+
+    .promo-incluye li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--moss);
+      font-weight: 700;
+    }
+
+    .btn-promo {
+      width: 100%;
+      padding: 0.8rem 1.2rem;
+      background: var(--forest);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.25s ease;
+    }
+
+    .btn-promo:hover {
+      background: var(--moss);
+    }
+
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .galeria img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.3s ease;
+      display: block;
+    }
+
+    .galeria img:hover {
+      transform: scale(1.025);
+    }
+
+    .galeria img.img-piscina {
+      object-position: center 78%;
+    }
+
+    .servicios-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.4rem;
+      align-items: stretch;
+    }
+
+    .servicio-card {
+      background: var(--paper);
+      padding: 1.5rem;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--sand);
+      border-left: 4px solid var(--moss);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .servicio-card h3 {
+      color: var(--forest);
+      font-size: 1.2rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .servicio-card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .precio {
+      font-size: 1.15rem !important;
+      font-weight: 700;
+      color: var(--moss) !important;
+      margin-top: 0.65rem;
+    }
+
+    .precio-nota {
+      font-size: 0.84rem !important;
+      color: var(--muted) !important;
+      margin-top: 0.3rem;
+    }
+
+    .reserva-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .reserva-card {
+      background: var(--paper);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--sand);
+      padding: 2.2rem;
+    }
+
+    .reserva-card h3 {
+      color: var(--forest);
+      font-size: 1.5rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .campo {
+      margin-bottom: 1.15rem;
+    }
+
+    .campo-doble {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.38rem;
+      color: var(--forest);
+    }
+
+    select,
+    input[type="date"],
+    input[type="number"],
+    input[type="text"],
+    input[type="tel"] {
+      width: 100%;
+      padding: 0.7rem 0.8rem;
+      border: 1px solid #c9d1cb;
+      background: #ffffff;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      font-family: inherit;
+      color: var(--text);
+    }
+
+    select:focus,
+    input:focus {
+      outline: 2px solid rgba(63, 110, 82, 0.25);
+      border-color: var(--moss);
+    }
+
+    .calendario-box {
+      margin-top: 1.4rem;
+      padding-top: 1.3rem;
+      border-top: 1px dashed var(--sand);
+    }
+
+    .calendario-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .calendario-top h4 {
+      color: var(--forest);
+      font-size: 1.05rem;
+    }
+
+    .calendario-leyenda {
+      display: flex;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .leyenda-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .punto {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .punto-libre { background: var(--moss); }
+    .punto-ocupado { background: var(--danger); }
+    .punto-pendiente { background: var(--earth); }
+
+    .calendario-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .dia-celda {
+      border: 1px solid var(--sand);
+      border-radius: 10px;
+      padding: 0.5rem 0.45rem;
+      text-align: center;
+      background: var(--ok-bg);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .dia-celda:hover {
+      transform: translateY(-1px);
+      border-color: var(--moss);
+    }
+
+    .dia-celda.ocupado {
+      background: var(--danger-bg);
+      border-color: rgba(158, 42, 43, 0.35);
+      cursor: not-allowed;
+    }
+
+    .dia-celda.pendiente {
+      background: #fdf3e7;
+      border-color: rgba(140, 90, 50, 0.4);
+    }
+
+    .dia-celda.seleccionado {
+      outline: 2px solid var(--forest);
+    }
+
+    .dia-fecha {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--forest);
+    }
+
+    .dia-estado {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      margin-top: 0.1rem;
+    }
+
+    .dia-celda.libre .dia-estado { color: var(--moss); }
+    .dia-celda.ocupado .dia-estado { color: var(--danger); }
+    .dia-celda.pendiente .dia-estado { color: var(--earth); }
+
+    .aviso-fecha {
+      margin-top: 0.6rem;
+      font-size: 0.85rem;
+      color: var(--danger);
+      font-weight: 600;
+      min-height: 1.2rem;
+    }
+
+    .extras-titulo {
+      margin-bottom: 0.5rem;
+    }
+
+    .extra-item {
+      background: var(--cream);
+      border: 1px solid var(--sand);
+      border-radius: 10px;
+      margin-bottom: 0.55rem;
+      padding: 0.55rem 0.75rem;
+    }
+
+    .extras .extra-item > label {
+      font-weight: 500;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0;
+      cursor: pointer;
+    }
+
+    .extras input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--moss);
+      flex-shrink: 0;
+    }
+
+    .extra-subcontrol {
+      display: none;
+      margin-top: 0.55rem;
+      padding-top: 0.55rem;
+      border-top: 1px dashed var(--sand);
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.86rem;
+      color: var(--forest);
+    }
+
+    .extra-subcontrol.visible {
+      display: flex;
+    }
+
+    .extra-subcontrol input[type="number"] {
+      width: 90px;
+      padding: 0.4rem 0.6rem;
+      font-size: 0.9rem;
+    }
+
+    .resumen-panel {
+      background: var(--forest);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-lg);
+      position: sticky;
+      top: 5.5rem;
+    }
+
+    .resumen-panel .kicker-claro {
+      color: var(--sage);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.4rem;
+    }
+
+    .resumen-panel h3 {
+      font-size: 1.45rem;
+      margin-bottom: 1rem;
+    }
+
+    .resumen-linea {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.92rem;
+      color: var(--sand);
+      padding: 0.55rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .resumen-total-box {
+      margin-top: 1.25rem;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 1.15rem;
+      border-radius: var(--radius-md);
+      text-align: right;
+    }
+
+    .resumen-total-box span {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--sage);
+    }
+
+    .total {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-top: 0.2rem;
+    }
+
+    .resumen-pagos-box {
+      margin-top: 0.85rem;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      font-size: 0.88rem;
+    }
+
+    .resumen-pagos-fila {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.25rem 0;
+      color: var(--sand);
+    }
+
+    .resumen-pagos-fila strong {
+      color: #ffffff;
+    }
+
+    .btn-whatsapp {
+      width: 100%;
+      padding: 0.95rem 1.2rem;
+      background-color: #25D366;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 1.15rem;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+
+    .btn-whatsapp:hover {
+      background-color: #1fb858;
+      transform: translateY(-1px);
+    }
+
+    .enlace-respaldo {
+      display: block;
+      margin-top: 0.8rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--sage);
+    }
+
+    .enlace-respaldo a {
+      color: #ffffff;
+      text-decoration: underline;
+      font-weight: 600;
+    }
+
+    .pago-panel {
+      display: block;
+      margin-top: 2.25rem;
+      background: var(--paper);
+      border: 2px solid var(--moss);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .pago-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 1px dashed var(--sand);
+      margin-bottom: 1.5rem;
+    }
+
+    .pago-badge {
+      display: inline-block;
+      background: #e6efe9;
+      color: var(--forest);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 0.45rem;
+    }
+
+    .pago-header h3 {
+      color: var(--forest);
+      font-size: 1.55rem;
+    }
+
+    .pago-codigo-box {
+      background: var(--cream);
+      border: 1px solid var(--sand);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 1.1rem;
+      text-align: right;
+    }
+
+    .pago-codigo-box span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .pago-codigo-box strong {
+      font-size: 1.15rem;
+      color: var(--forest);
+    }
+
+    .pago-montos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .pago-monto-card {
+      background: var(--cream);
+      border: 1px solid var(--sand);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+    }
+
+    .pago-monto-card span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .pago-monto-card strong {
+      font-size: 1.3rem;
+      color: var(--forest);
+    }
+
+    .pago-metodos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .metodo-card {
+      background: #ffffff;
+      border: 1px solid var(--sand);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .metodo-card h4 {
+      color: var(--forest);
+      font-size: 1.1rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .metodo-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .mp-acciones {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .btn-mp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.8rem 1.1rem;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      font-family: inherit;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-mp:hover:not(:disabled) {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+
+    .btn-mp:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .btn-mp-anticipo {
+      background: #009ee3;
+      color: #ffffff;
+    }
+
+    .btn-mp-total {
+      background: var(--forest);
+      color: #ffffff;
+    }
+
+    .estado-mp {
+      font-size: 0.83rem;
+      color: var(--earth);
+      min-height: 1.2rem;
+      margin-top: 0.35rem;
+      font-weight: 600;
+    }
+
+    .pendiente-box {
+      margin-top: 0.75rem;
+      padding: 0.8rem;
+      border-radius: 10px;
+      background: #fdf3e7;
+      border: 1px solid rgba(140, 90, 50, 0.35);
+      font-size: 0.84rem;
+      color: var(--text);
+      display: none;
+    }
+
+    .pendiente-box.visible {
+      display: block;
+    }
+
+    .pendiente-acciones {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.6rem;
+    }
+
+    .btn-mini {
+      padding: 0.45rem 0.75rem;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-confirmar-pago {
+      background: var(--moss);
+      color: #fff;
+    }
+
+    .btn-anular-pago {
+      background: var(--sand);
+      color: var(--forest);
+    }
+
+    .datos-transferencia {
+      list-style: none;
+      background: var(--cream);
+      border: 1px solid var(--sand);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .datos-transferencia li {
+      margin-bottom: 0.3rem;
+    }
+
+    .datos-transferencia li:last-child {
+      margin-bottom: 0;
+    }
+
+    .pago-footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-top: 1rem;
+      border-top: 1px dashed var(--sand);
+    }
+
+    .btn-ws-confirmar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: #25D366;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.85rem 1.4rem;
+      border-radius: 10px;
+    }
+
+    .btn-ws-confirmar:hover {
+      background: #1fb858;
+    }
+
+    #contacto {
+      background: var(--sand);
+      border-radius: var(--radius-lg);
+      text-align: center;
+      margin-bottom: 3.5rem;
+      padding: 3rem 2rem;
+    }
+
+    .contacto-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 1.8rem;
+      align-items: stretch;
+    }
+
+    .contacto-item {
+      background: var(--paper);
+      padding: 1.2rem;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      height: 100%;
+    }
+
+    .contacto-item strong {
+      display: block;
+      color: var(--forest);
+      margin-bottom: 0.25rem;
+    }
+
+    .redes {
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .redes a {
+      display: inline-block;
+      padding: 0.75rem 1.35rem;
+      background: var(--moss);
+      color: #ffffff;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.25s ease;
+    }
+
+    .redes a:hover {
+      background: var(--forest);
+    }
+
+    footer {
+      background: var(--forest);
+      color: var(--sand);
+      text-align: center;
+      padding: 2.2rem 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 860px) {
+      .reserva-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .resumen-panel {
+        position: static;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .menu-toggle {
+        display: inline-block;
+      }
+
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.85rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .nav-links.abierto {
+        display: flex;
+      }
+
+      .campo-doble {
+        grid-template-columns: 1fr;
+      }
+
+      #inicio {
+        min-height: 68vh;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="scroll-bar" id="scrollBar"></div>
+
+<nav>
+  <div class="nav-container">
+    <a href="#inicio" class="logo">
+      <span>🐴</span>
+      <div>
+        Cabañas y Equinoterapia
+        <small>Hualqui · Sector San Onofre</small>
+      </div>
+    </a>
+
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+
+    <div class="nav-links" id="navLinks">
+      <a href="#nosotros">Nosotros</a>
+      <a href="#promociones">Promociones</a>
+      <a href="#galeria">Galería</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#contacto">Contacto</a>
+      <a href="#reserva-section" class="nav-cta">Reservar</a>
+    </div>
+  </div>
+</nav>
+
+<section id="inicio">
+  <div class="hero-content">
+    <span class="hero-badge">🌿 Sector San Onofre, Hualqui · Quincho Equipado y Piscina</span>
+    <h1>Un espacio natural para descansar y celebrar en familia</h1>
+    <p>Disfruta de amplias áreas verdes, sesiones de equinoterapia, paseos y picnics con ponys, piscina, quincho equipado, tinaja caliente y paquetes para cumpleaños, bautizos, baby shower y matrimonios.</p>
+    <div class="hero-actions">
+      <a href="#promociones" class="btn">🎉 Ver Promociones y Eventos</a>
+      <a href="#reserva-section" class="btn btn-outline">📅 Cotizar Reserva o Actividad</a>
+    </div>
+  </div>
+</section>
+
+<section id="nosotros">
+  <div class="section-header">
+    <span class="section-kicker">Identidad Hualqui</span>
+    <h2>Quiénes Somos</h2>
+    <p>Un espacio en el sector San Onofre pensado para desconectar en la naturaleza, compartir en familia y celebrar al aire libre.</p>
+  </div>
+
+  <div class="nosotros-grid">
+    <div class="nosotros-card">
+      <div class="nosotros-img">
+        <img src="1795572327694.png" alt="Espacios Verdes en Hualqui">
+      </div>
+      <div class="icon">🌿</div>
+      <h3>Espacios Verdes</h3>
+      <p>Entorno natural tranquilo, amplio y seguro, ideal para descansar en familia o realizar encuentros al aire libre.</p>
+    </div>
+
+    <div class="nosotros-card">
+      <div class="nosotros-img">
+        <img src="1000087557.jpg" alt="Caballos, Ponys y Picnics">
+      </div>
+      <div class="icon">🐴</div>
+      <h3>Equinoterapia y Ponys</h3>
+      <p>Sesiones de equinoterapia ($25.000/hora) y picnics junto a los ponys ($10.000/persona), disponibles por separado o agregados a tu estadía en cabaña.</p>
+    </div>
+
+    <div class="nosotros-card">
+      <div class="nosotros-img">
+        <img src="1795572287783.png" alt="Cabañas Cómodas">
+      </div>
+      <div class="icon">🏡</div>
+      <h3>Cabaña 8 Personas ($130.000)</h3>
+      <p>8 personas por $130.000/noche (sin piscina ni quincho) o $160.000/noche con piscina y quincho; +$15.000 por cada persona adicional después de 8.</p>
+    </div>
+
+    <div class="nosotros-card">
+      <div class="nosotros-img">
+        <img src="1795572303015.png" alt="Piscina y Tinaja Caliente" class="img-piscina">
+      </div>
+      <div class="icon">💧</div>
+      <h3>Piscina, Quincho y Tinaja</h3>
+      <p>Piscina y quincho equipado juntos por +$30.000/noche en cabaña (o $160.000/noche las 8 personas con todo incluido), más tinaja caliente ($40.000 por el grupo, leña incluida y sin límite de uso).</p>
+    </div>
+  </div>
+
+  <div class="equipamiento-grid">
+    <div class="equipamiento-item">
+      <strong>📡 Conectividad y Hogar</strong>
+      <span>Incluye WiFi satelital, lavadora y horno eléctrico.</span>
+    </div>
+    <div class="equipamiento-item">
+      <strong>🍖 Quincho Equipado</strong>
+      <span>Parrilla y todo lo necesario listo para disfrutar.</span>
+    </div>
+    <div class="equipamiento-item">
+      <strong>🕒 Horario Estadía Cabaña</strong>
+      <span>Entrada: 15:00 hrs · Salida: 12:00 hrs.</span>
+    </div>
+    <div class="equipamiento-item">
+      <strong>🎉 Horario Eventos y Celebraciones</strong>
+      <span>Entrada: 10:00 hrs · Salida: 20:00 hrs.</span>
+    </div>
+  </div>
+</section>
+
+<section id="promociones">
+  <div class="section-header">
+    <span class="section-kicker">Paquetes especiales</span>
+    <h2>Promociones y Eventos</h2>
+    <p>Cabaña base 8 personas ($130.000, +$15.000 extra sobre 8) y todos los eventos con base $250.000 hasta 30 personas (+$7.000 por persona extra sobre 30, máx. 80 personas).</p>
+  </div>
+
+  <div class="promo-grid">
+    <article class="promo-card destacada">
+      <div>
+        <span class="promo-tag">Tarifa Grupo 8 Personas</span>
+        <h3>Pack Cabaña 8 Personas</h3>
+        <p class="promo-desc">Se activa al indicar 8 personas ($130.000/noche sin piscina ni quincho o $160.000/noche con piscina y quincho). Cada persona extra sobre 8 suma +$15.000/noche.</p>
+        <div class="promo-precio">$130.000 <small>/ noche (8 pers. · +$15.000 c/extra)</small></div>
+        <ul class="promo-incluye">
+          <li>8 personas: $130.000/noche o $160.000/noche con piscina y quincho</li>
+          <li>Cada persona después de 8: +$15.000 por persona/noche</li>
+          <li>Lavadora, horno eléctrico y WiFi satelital</li>
+          <li>Entrada 15:00 hrs · Salida 12:00 hrs</li>
+        </ul>
+      </div>
+      <button type="button" class="btn-promo" data-promo-key="grupo8">Cotizar 8 Personas ($130.000)</button>
+    </article>
+
+    <article class="promo-card">
+      <div>
+        <span class="promo-tag">Cumpleaños</span>
+        <h3>Promo Cumpleaños Campestre</h3>
+        <p class="promo-desc">Base de $250.000 hasta 30 personas; +$7.000 por cada persona adicional sobre 30 (máximo 80 personas).</p>
+        <div class="promo-precio">$250.000 <small>/ base hasta 30 pers. (+$7.000 extra · máx. 80)</small></div>
+        <ul class="promo-incluye">
+          <li>Base $250.000 hasta 30 personas (+$7.000 c/u sobre 30)</li>
+          <li>Capacidad máxima de eventos: 80 personas</li>
+          <li>Uso de espacio, piscina y quincho equipado</li>
+          <li>Horario evento: 10:00 hrs a 20:00 hrs</li>
+        </ul>
+      </div>
+      <button type="button" class="btn-promo" data-promo-key="cumpleanos">Cotizar Cumpleaños ($250.000)</button>
+    </article>
+
+    <article class="promo-card">
+      <div>
+        <span class="promo-tag">Bautizos y Baby Shower</span>
+        <h3>Pack Bautizo y Baby Shower</h3>
+        <p class="promo-desc">Base de $250.000 hasta 30 personas; +$7.000 por cada persona adicional sobre 30 (máximo 80 personas).</p>
+        <div class="promo-precio">$250.000 <small>/ base hasta 30 pers. (+$7.000 extra · máx. 80)</small></div>
+        <ul class="promo-incluye">
+          <li>Base $250.000 hasta 30 personas (+$7.000 c/u sobre 30)</li>
+          <li>Capacidad máxima de eventos: 80 personas</li>
+          <li>Espacio campestre + piscina + quincho equipado</li>
+          <li>Horario evento: 10:00 hrs a 20:00 hrs</li>
+        </ul>
+      </div>
+      <button type="button" class="btn-promo" data-promo-key="bautizo">Cotizar Bautizo / Baby Shower ($250.000)</button>
+    </article>
+
+    <article class="promo-card">
+      <div>
+        <span class="promo-tag">Matrimonios y Celebraciones</span>
+        <h3>Promo Matrimonio Íntimo / Civil</h3>
+        <p class="promo-desc">Base de $250.000 hasta 30 personas; +$7.000 por cada persona adicional sobre 30 (máximo 80 personas).</p>
+        <div class="promo-precio">$250.000 <small>/ base hasta 30 pers. (+$7.000 extra · máx. 80)</small></div>
+        <ul class="promo-incluye">
+          <li>Base $250.000 hasta 30 personas (+$7.000 c/u sobre 30)</li>
+          <li>Capacidad máxima de eventos: 80 personas</li>
+          <li>Espacio exclusivo + piscina y quincho equipado</li>
+          <li>Horario evento: 10:00 hrs a 20:00 hrs</li>
+        </ul>
+      </div>
+      <button type="button" class="btn-promo" data-promo-key="matrimonio">Cotizar Matrimonio ($250.000)</button>
+    </article>
+  </div>
+</section>
+
+<section id="galeria">
+  <div class="section-header">
+    <span class="section-kicker">Recorrido visual</span>
+    <h2>Nuestro Espacio</h2>
+    <p>Conoce la cabaña, los ambientes interiores, el quincho equipado y las áreas al aire libre.</p>
+  </div>
+
+  <div class="galeria">
+    <img src="1795572287783.png" alt="Cabaña en Hualqui">
+    <img src="1795572298334.png" alt="Living de la cabaña">
+    <img src="1795572303015.png" alt="Piscina al aire libre" class="img-piscina">
+    <img src="1795572327694.png" alt="Terraza y entorno natural">
+    <img src="1795572330630.png" alt="Quincho equipado para celebraciones">
+    <img src="1795572305614.png" alt="Cocina equipada">
+  </div>
+</section>
+
+<section id="servicios">
+  <div class="section-header">
+    <span class="section-kicker">Tarifario transparente</span>
+    <h2>Servicios y Tarifas</h2>
+    <p>Contrata cabaña, eventos (base $250.000 hasta 30 personas, +$7.000 extra sobre 30, máx. 80 personas) y actividades.</p>
+  </div>
+
+  <div class="servicios-grid">
+    <div class="servicio-card">
+      <div>
+        <h3>Cabaña · Grupo 8 Personas</h3>
+        <p>Tarifa activa al colocar 8 personas ($130.000/noche sin piscina ni quincho; $160.000/noche con piscina y quincho). +$15.000 por persona extra después de 8.</p>
+      </div>
+      <div>
+        <p class="precio">$130.000 / noche (8 pers. base)</p>
+        <p class="precio-nota">Con piscina y quincho: $160.000/noche (8 pers.) · +$15.000 por persona después de 8.</p>
+      </div>
+    </div>
+
+    <div class="servicio-card">
+      <div>
+        <h3>Eventos (Cumpleaños, Bautizos, Matrimonios)</h3>
+        <p>Todos los eventos tienen base de $250.000 hasta 30 personas y suman +$7.000 por cada persona adicional sobre 30, con máximo de 80 personas.</p>
+      </div>
+      <div>
+        <p class="precio">$250.000 base (hasta 30 pers.)</p>
+        <p class="precio-nota">+$7.000 por persona extra sobre 30 · Máximo 80 personas.</p>
+      </div>
+    </div>
+
+    <div class="servicio-card">
+      <div>
+        <h3>Equinoterapia y Picnic con Ponys</h3>
+        <p>Sesiones de equinoterapia ($25.000/hora) y picnics junto a los ponys ($10.000/persona), disponibles por separado o junto a tu reserva.</p>
+      </div>
+      <div>
+        <p class="precio">$25.000/h · $10.000/pers.</p>
+        <p class="precio-nota">Agenda previa según disponibilidad.</p>
+      </div>
+    </div>
+
+    <div class="servicio-card">
+      <div>
+        <h3>Tinaja Caliente</h3>
+        <p>Relajo al aire libre en tinaja temperada con leña incluida y sin límite de uso durante tu jornada/estadía.</p>
+      </div>
+      <div>
+        <p class="precio">$40.000 / grupo</p>
+        <p class="precio-nota">Leña incluida y sin límite de uso.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reserva-section">
+  <div class="section-header">
+    <span class="section-kicker">Cotizador y calendario</span>
+    <h2>Reserva y Calcula tu Cotización</h2>
+    <p>8 personas = $130.000/noche (+$15.000 extra sobre 8). Eventos = $250.000 base hasta 30 personas (+$7.000 extra sobre 30, máx. 80 personas). Fechas solo pasan a Ocupado si se confirma el pago.</p>
+  </div>
+
+  <div class="reserva-layout">
+    <div class="reserva-card">
+      <h3>Detalles de la Reserva</h3>
+
+      <div class="campo-doble">
+        <div class="campo">
+          <label for="nombreCliente">Tu nombre</label>
+          <input type="text" id="nombreCliente" placeholder="Ej: Camila Soto">
+        </div>
+        <div class="campo">
+          <label for="telefonoCliente">Tu WhatsApp / teléfono</label>
+          <input type="tel" id="telefonoCliente" placeholder="Ej: +56 9 1234 5678">
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="tipoReserva">Tipo de reserva o paquete</label>
+        <select id="tipoReserva">
+          <option value="grupo8">Cabaña (8 pers. = $130.000/noche · +$30.000 piscina/quincho = $160.000 · +$15.000 por persona extra después de 8)</option>
+          <option value="solo">Estadía por persona — $25.000 / noche c/u ($50.000 c/u con piscina y quincho)</option>
+          <option value="cumpleanos">Evento Cumpleaños — $250.000 base hasta 30 pers. (+$7.000 extra sobre 30, máx. 80)</option>
+          <option value="bautizo">Evento Bautizo / Baby Shower — $250.000 base hasta 30 pers. (+$7.000 extra sobre 30, máx. 80)</option>
+          <option value="matrimonio">Evento Matrimonio — $250.000 base hasta 30 pers. (+$7.000 extra sobre 30, máx. 80)</option>
+          <option value="solo_actividades">Solo Actividades (Equinoterapia / Picnic Ponys / Tinaja)</option>
+        </select>
+      </div>
+
+      <div class="campo-doble">
+        <div class="campo">
+          <label for="fecha">Fecha de llegada</label>
+          <input type="date" id="fecha">
+        </div>
+        <div class="campo">
+          <label for="noches">Noches (si aplica)</label>
+          <input type="number" id="noches" value="1" min="1" max="30">
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="personas">Cantidad de personas (máx. 80 en eventos)</label>
+        <input type="number" id="personas" value="8" min="1" max="80">
+      </div>
+
+      <div class="calendario-box">
+        <div class="calendario-top">
+          <h4>Calendario de Disponibilidad (próximos 21 días)</h4>
+          <div class="calendario-leyenda">
+            <span class="leyenda-item"><i class="punto punto-libre"></i> Disponible</span>
+            <span class="leyenda-item"><i class="punto punto-pendiente"></i> Pago pendiente</span>
+            <span class="leyenda-item"><i class="punto punto-ocupado"></i> Ocupado</span>
+          </div>
+        </div>
+        <div class="calendario-grid" id="calendarioGrid"></div>
+        <div class="aviso-fecha" id="avisoFecha"></div>
+      </div>
+
+      <div class="campo extras" style="margin-top: 1.2rem;">
+        <label class="extras-titulo">Adicionales y actividades:</label>
+
+        <div class="extra-item">
+          <label>
+            <input type="checkbox" id="piscinaQuincho">
+            Piscina + Quincho equipado (+$30.000/noche en cabaña · o $25.000/noche extra por persona en estadía individual)
+          </label>
+        </div>
+
+        <div class="extra-item">
+          <label>
+            <input type="checkbox" id="tinaja">
+            Tinaja caliente ($40.000 por grupo · leña incluida y sin límite de uso)
+          </label>
+        </div>
+
+        <div class="extra-item">
+          <label>
+            <input type="checkbox" id="equinoterapia">
+            Equinoterapia ($25.000 por hora)
+          </label>
+          <div class="extra-subcontrol" id="subcontrolEquinoterapia">
+            <span>Horas de equinoterapia:</span>
+            <input type="number" id="horasEquinoterapia" value="1" min="1" max="10">
+          </div>
+        </div>
+
+        <div class="extra-item">
+          <label>
+            <input type="checkbox" id="picnicPonys">
+            Picnic con ponys ($10.000 por persona)
+          </label>
+          <div class="extra-subcontrol" id="subcontrolPicnic">
+            <span>Personas para picnic con ponys:</span>
+            <input type="number" id="personasPicnic" value="1" min="1" max="80">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="resumen-panel">
+      <div class="kicker-claro">Resumen en tiempo real</div>
+      <h3>Tu Cotización</h3>
+
+      <div class="resumen-linea">
+        <span>Modalidad</span>
+        <strong id="resumenModalidad">Cabaña 8 Personas</strong>
+      </div>
+      <div class="resumen-linea">
+        <span>Detalle de cálculo</span>
+        <span id="resumenDetalle">8 personas ($130.000 base) · 1 noche(s) · Sin piscina ni quincho</span>
+      </div>
+      <div class="resumen-linea">
+        <span>Adicionales</span>
+        <span id="resumenExtras">Sin extras</span>
+      </div>
+
+      <div class="resumen-total-box">
+        <span>Total estimado</span>
+        <div class="total" id="total">$130.000</div>
+      </div>
+
+      <div class="resumen-pagos-box">
+        <div class="resumen-pagos-fila">
+          <span>Anticipo sugerido (30%):</span>
+          <strong id="resumenAnticipo">$39.000</strong>
+        </div>
+        <div class="resumen-pagos-fila">
+          <span>Saldo al llegar:</span>
+          <strong id="resumenSaldo">$91.000</strong>
+        </div>
+      </div>
+
+      <button type="button" class="btn-whatsapp" id="btnPrepararReserva">
+        💳 Actualizar Orden · <span id="btnPrecioVisible">$130.000</span>
+      </button>
+
+      <div class="enlace-respaldo" id="enlaceRespaldo">
+        Respaldo directo: <a href="https://link.mercadopago.cl/cabana" target="_blank" rel="noopener noreferrer">link.mercadopago.cl/cabana</a>
+      </div>
+    </aside>
+  </div>
+
+  <div class="pago-panel" id="pagoPanel">
+    <div class="pago-header">
+      <div>
+        <span class="pago-badge">Orden lista para pagar</span>
+        <h3 id="pagoTitulo">Cabaña 8 Personas · Cliente</h3>
+        <p id="pagoSubtitulo" style="color: var(--muted); font-size: 0.92rem; margin-top: 0.25rem;">Fecha: Por coordinar · 8 personas · 1 noche</p>
+      </div>
+      <div class="pago-codigo-box">
+        <span>Código de cotización</span>
+        <strong id="codigoReserva">HQ-1001</strong>
+      </div>
+    </div>
+
+    <div class="pago-montos-grid">
+      <div class="pago-monto-card">
+        <span>Total cotizado</span>
+        <strong id="pagoMontoTotal">$130.000</strong>
+      </div>
+      <div class="pago-monto-card">
+        <span>Anticipo para asegurar fecha (30%)</span>
+        <strong id="pagoMontoAnticipo">$39.000</strong>
+      </div>
+      <div class="pago-monto-card">
+        <span>Saldo restante</span>
+        <strong id="pagoMontoSaldo">$91.000</strong>
+      </div>
+    </div>
+
+    <div class="pago-metodos-grid">
+      <div class="metodo-card">
+        <div>
+          <h4>1. Pago en línea con Mercado Pago</h4>
+          <p>Al pulsar pagar se registra el intento como pendiente y la fecha solo se marca Ocupado al confirmarse el pago.</p>
+          <div class="mp-acciones">
+            <button type="button" class="btn-mp btn-mp-anticipo" id="btnPagarAnticipoMP">
+              Pagar Anticipo en Mercado Pago · <span id="mpBtnAnticipoMonto">$39.000</span>
+            </button>
+            <button type="button" class="btn-mp btn-mp-total" id="btnPagarTotalMP">
+              Pagar Total en Mercado Pago · <span id="mpBtnTotalMonto">$130.000</span>
+            </button>
+          </div>
+          <div class="estado-mp" id="estadoMP"></div>
+
+          <div class="pendiente-box" id="pendienteBox">
+            <div id="pendienteTexto"></div>
+            <div class="pendiente-acciones">
+              <button type="button" class="btn-mini btn-confirmar-pago" id="btnConfirmarPagoManual">
+                Confirmar pago aprobado (Marcar Ocupado)
+              </button>
+              <button type="button" class="btn-mini btn-anular-pago" id="btnNoConfirmarPago">
+                Pago no confirmado / Cancelar (Dejar libre)
+              </button>
+            </div>
+          </div>
+        </div>
+        <small style="color: var(--muted);">Si no se confirma el pago, los días NO se marcan como Ocupado.</small>
+      </div>
+
+      <div class="metodo-card">
+        <div>
+          <h4>2. Transferencia bancaria / Coordinación</h4>
+          <p>Envía tu comprobante por WhatsApp junto con el código de cotización para confirmar tu fecha.</p>
+          <ul class="datos-transferencia">
+            <li><strong>Lugar:</strong> Sector San Onofre, Hualqui</li>
+            <li><strong>WhatsApp:</strong> +56 9 9941 4805</li>
+            <li><strong>Enlace directo MP:</strong> link.mercadopago.cl/cabana</li>
+          </ul>
+        </div>
+        <small style="color: var(--muted);">Recuerda indicar tu nombre y fecha de reserva al enviar el comprobante.</small>
+      </div>
+    </div>
+
+    <div class="pago-footer-bar">
+      <span style="font-size: 0.88rem; color: var(--muted);">¿Quieres enviar el resumen completo por WhatsApp?</span>
+      <a href="#" target="_blank" rel="noopener noreferrer" class="btn-ws-confirmar" id="btnEnviarWhatsApp">
+        💬 Enviar Cotización por WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="section-header" style="margin-bottom: 1.8rem;">
+    <span class="section-kicker">Atención directa</span>
+    <h2>Contacto y Ubicación</h2>
+    <p>Escríbenos para resolver dudas, coordinar horarios o confirmar disponibilidad en Hualqui.</p>
+  </div>
+
+  <div class="contacto-grid">
+    <div class="contacto-item">
+      <strong>📍 Ubicación</strong>
+      <span>Sector San Onofre, Hualqui</span>
+    </div>
+    <div class="contacto-item">
+      <strong>📲 WhatsApp Reservas</strong>
+      <span>+56 9 9941 4805</span>
+    </div>
+    <div class="contacto-item">
+      <strong>🕒 Horarios</strong>
+      <span>Cabaña: 15:00 a 12:00 hrs · Eventos: 10:00 a 20:00 hrs</span>
+    </div>
+  </div>
+
+  <div class="redes">
+    <a href="https://wa.me/56999414805" target="_blank" rel="noopener noreferrer">💬 WhatsApp Directo</a>
+    <a href="https://link.mercadopago.cl/cabana" target="_blank" rel="noopener noreferrer">💳 Mercado Pago</a>
+    <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">📷 Instagram</a>
+  </div>
+</section>
+
+<footer>
+  <p><strong>Cabañas y Equinoterapia Hualqui</strong> · Sector San Onofre, Hualqui, Chile</p>
+  <p style="margin-top: 0.35rem; color: var(--sage);">Naturaleza, descanso familiar, equinoterapia y celebraciones al aire libre.</p>
+</footer>
+
+<script>
+  const RENDER_SERVER_URL = "https://servidor-hualqui-mp1.onrender.com";
+  const MP_ENDPOINT_PATH = "/api/crear-preferencia";
+  const MP_FALLBACK_URL = "https://link.mercadopago.cl/cabana";
+  const URL_RETORNO = window.location.href.startsWith("http")
+    ? window.location.href.split("?")[0].split("#")[0]
+    : "https://cabanas-hualqui.cl";
+  const WHATSAPP_NUMBER = "56999414805";
+
+  const STORAGE_OCUPADOS = "hualqui_fechas_ocupadas_v1";
+  const STORAGE_PENDIENTES = "hualqui_ordenes_pendientes_v1";
+  const MAX_PERSONAS_EVENTO = 80;
+  const BASE_PERSONAS_EVENTO = 30;
+  const BASE_PRECIO_EVENTO = 250000;
+  const EXTRA_PERSONA_EVENTO = 7000;
+
+  const formatoCLP = new Intl.NumberFormat("es-CL", {
+    style: "currency",
+    currency: "CLP",
+    maximumFractionDigits: 0
+  });
+
+  function formatoNumero(valor) {
+    return formatoCLP.format(Math.round(Number(valor) || 0));
+  }
+
+  function toISODateLocal(dateObj) {
+    const y = dateObj.getFullYear();
+    const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+    const d = String(dateObj.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  }
+
+  function parseISODateLocal(isoStr) {
+    if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return null;
+    const [y, m, d] = isoStr.split("-").map(Number);
+    return new Date(y, m - 1, d);
+  }
+
+  function obtenerFechasRango(fechaInicioISO, noches) {
+    const inicio = parseISODateLocal(fechaInicioISO);
+    if (!inicio) return [];
+    const cantidadDias = Math.max(1, parseInt(noches, 10) || 1);
+    const lista = [];
+    for (let i = 0; i < cantidadDias; i++) {
+      const copy = new Date(inicio.getFullYear(), inicio.getMonth(), inicio.getDate() + i);
+      lista.push(toISODateLocal(copy));
+    }
+    return lista;
+  }
+
+  function leerJSONStorage(clave, fallback) {
+    try {
+      const raw = localStorage.getItem(clave);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function guardarJSONStorage(clave, valor) {
+    try {
+      localStorage.setItem(clave, JSON.stringify(valor));
+    } catch {
+      // Ignorar errores de cuota/privacidad
+    }
+  }
+
+  let fechasOcupadas = leerJSONStorage(STORAGE_OCUPADOS, {});
+  let ordenesPendientes = leerJSONStorage(STORAGE_PENDIENTES, {});
+  let ordenPendienteActivaCodigo = null;
+
+  const scrollBar = document.getElementById("scrollBar");
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+
+  window.addEventListener("scroll", () => {
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+    scrollBar.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+  });
+
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("abierto");
+    });
+    navLinks.querySelectorAll("a").forEach((enlace) => {
+      enlace.addEventListener("click", () => navLinks.classList.remove("abierto"));
+    });
+  }
+
+  const nombreCliente = document.getElementById("nombreCliente");
+  const telefonoCliente = document.getElementById("telefonoCliente");
+  const tipoReserva = document.getElementById("tipoReserva");
+  const fechaInput = document.getElementById("fecha");
+  const nochesInput = document.getElementById("noches");
+  const personasInput = document.getElementById("personas");
+  const calendarioGrid = document.getElementById("calendarioGrid");
+  const avisoFechaEl = document.getElementById("avisoFecha");
+
+  const piscinaQuinchoCb = document.getElementById("piscinaQuincho");
+  const tinajaCb = document.getElementById("tinaja");
+  const equinoterapiaCb = document.getElementById("equinoterapia");
+  const picnicPonysCb = document.getElementById("picnicPonys");
+
+  const subcontrolEquinoterapia = document.getElementById("subcontrolEquinoterapia");
+  const subcontrolPicnic = document.getElementById("subcontrolPicnic");
+  const horasEquinoterapiaInput = document.getElementById("horasEquinoterapia");
+  const personasPicnicInput = document.getElementById("personasPicnic");
+
+  const resumenModalidad = document.getElementById("resumenModalidad");
+  const resumenDetalle = document.getElementById("resumenDetalle");
+  const resumenExtras = document.getElementById("resumenExtras");
+  const totalEl = document.getElementById("total");
+  const resumenAnticipo = document.getElementById("resumenAnticipo");
+  const resumenSaldo = document.getElementById("resumenSaldo");
+  const btnPrecioVisible = document.getElementById("btnPrecioVisible");
+
+  const btnPrepararReserva = document.getElementById("btnPrepararReserva");
+  const codigoReservaEl = document.getElementById("codigoReserva");
+  const pagoTituloEl = document.getElementById("pagoTitulo");
+  const pagoSubtituloEl = document.getElementById("pagoSubtitulo");
+  const pagoMontoTotalEl = document.getElementById("pagoMontoTotal");
+  const pagoMontoAnticipoEl = document.getElementById("pagoMontoAnticipo");
+  const pagoMontoSaldoEl = document.getElementById("pagoMontoSaldo");
+  const mpBtnAnticipoMonto = document.getElementById("mpBtnAnticipoMonto");
+  const mpBtnTotalMonto = document.getElementById("mpBtnTotalMonto");
+  const btnPagarAnticipoMP = document.getElementById("btnPagarAnticipoMP");
+  const btnPagarTotalMP = document.getElementById("btnPagarTotalMP");
+  const estadoMPEl = document.getElementById("estadoMP");
+  const pendienteBox = document.getElementById("pendienteBox");
+  const pendienteTexto = document.getElementById("pendienteTexto");
+  const btnConfirmarPagoManual = document.getElementById("btnConfirmarPagoManual");
+  const btnNoConfirmarPago = document.getElementById("btnNoConfirmarPago");
+  const btnEnviarWhatsApp = document.getElementById("btnEnviarWhatsApp");
+
+  let ultimaCotizacion = null;
+  let codigoActual = "HQ-1001";
+
+  function esTipoEvento(tipo) {
+    return tipo === "cumpleanos" || tipo === "bautizo" || tipo === "matrimonio";
+  }
+
+  function obtenerFechasPendientesSet() {
+    const set = new Set();
+    Object.values(ordenesPendientes).forEach((ord) => {
+      if (ord && ord.estado === "pendiente" && Array.isArray(ord.fechas)) {
+        ord.fechas.forEach((f) => set.add(f));
+      }
+    });
+    return set;
+  }
+
+  function renderCalendario() {
+    if (!calendarioGrid) return;
+    const hoy = new Date();
+    const baseHoy = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
+    const seleccionadas = new Set(
+      obtenerFechasRango(fechaInput.value, parseInt(nochesInput.value, 10) || 1)
+    );
+    const pendientesSet = obtenerFechasPendientesSet();
+
+    calendarioGrid.innerHTML = "";
+    let chocanOcupadas = [];
+
+    for (let i = 0; i < 21; i++) {
+      const d = new Date(baseHoy.getFullYear(), baseHoy.getMonth(), baseHoy.getDate() + i);
+      const iso = toISODateLocal(d);
+      const estaOcupada = Boolean(fechasOcupadas[iso]);
+      const estaPendiente = !estaOcupada && pendientesSet.has(iso);
+      const estaSeleccionada = seleccionadas.has(iso);
+
+      if (estaOcupada && estaSeleccionada) {
+        chocanOcupadas.push(iso);
+      }
+
+      const celda = document.createElement("button");
+      celda.type = "button";
+      celda.className = "dia-celda";
+      if (estaOcupada) {
+        celda.classList.add("ocupado");
+      } else if (estaPendiente) {
+        celda.classList.add("pendiente");
+      } else {
+        celda.classList.add("libre");
+      }
+      if (estaSeleccionada) {
+        celda.classList.add("seleccionado");
+      }
+
+      const etiquetaCorta = d.toLocaleDateString("es-CL", {
+        weekday: "short",
+        day: "2-digit",
+        month: "short"
+      });
+
+      const textoEstado = estaOcupada
+        ? "Ocupado"
+        : estaPendiente
+          ? "Pendiente"
+          : "Disponible";
+
+      celda.innerHTML = `<span class="dia-fecha">${etiquetaCorta}</span><span class="dia-estado">${textoEstado}</span>`;
+
+      if (!estaOcupada) {
+        celda.addEventListener("click", () => {
+          fechaInput.value = iso;
+          renderCalendario();
+          calcularTotal();
+        });
+      }
+
+      calendarioGrid.appendChild(celda);
+    }
+
+    if (chocanOcupadas.length > 0) {
+      avisoFechaEl.textContent = `Atención: la(s) fecha(s) ${chocanOcupadas.join(", ")} ya figuran como Ocupado por pago confirmado.`;
+    } else {
+      avisoFechaEl.textContent = "";
+    }
+  }
+
+  function confirmarOrdenYMarcarOcupado(codigo) {
+    const orden = ordenesPendientes[codigo];
+    if (!orden) return;
+
+    orden.estado = "confirmado";
+    ordenesPendientes[codigo] = orden;
+    guardarJSONStorage(STORAGE_PENDIENTES, ordenesPendientes);
+
+    if (Array.isArray(orden.fechas)) {
+      orden.fechas.forEach((f) => {
+        fechasOcupadas[f] = {
+          codigo: orden.codigo,
+          cliente: orden.cliente,
+          monto: orden.monto,
+          confirmadoEn: new Date().toISOString()
+        };
+      });
+      guardarJSONStorage(STORAGE_OCUPADOS, fechasOcupadas);
+    }
+
+    if (ordenPendienteActivaCodigo === codigo) {
+      ordenPendienteActivaCodigo = null;
+      pendienteBox.classList.remove("visible");
+    }
+
+    estadoMPEl.textContent = `Pago confirmado (${codigo}): fecha(s) marcadas como Ocupado en el calendario.`;
+    renderCalendario();
+  }
+
+  function anularOrdenSinMarcarOcupado(codigo, motivo = "Pago no confirmado: las fechas NO se marcaron como Ocupado.") {
+    if (ordenesPendientes[codigo]) {
+      delete ordenesPendientes[codigo];
+      guardarJSONStorage(STORAGE_PENDIENTES, ordenesPendientes);
+    }
+    if (ordenPendienteActivaCodigo === codigo) {
+      ordenPendienteActivaCodigo = null;
+      pendienteBox.classList.remove("visible");
+    }
+    estadoMPEl.textContent = motivo;
+    renderCalendario();
+  }
+
+  function revisarRetornoMercadoPago() {
+    const params = new URLSearchParams(window.location.search);
+    const status = (params.get("status") || params.get("collection_status") || "").toLowerCase();
+    const codigoRef = params.get("codigoReserva") || params.get("external_reference") || ordenPendienteActivaCodigo;
+
+    if (!status) return;
+
+    if (status === "approved") {
+      if (codigoRef && ordenesPendientes[codigoRef]) {
+        confirmarOrdenYMarcarOcupado(codigoRef);
+      } else {
+        const fechas = obtenerFechasRango(fechaInput.value, parseInt(nochesInput.value, 10) || 1);
+        fechas.forEach((f) => {
+          fechasOcupadas[f] = {
+            codigo: codigoRef || codigoActual,
+            cliente: ultimaCotizacion ? ultimaCotizacion.nombre : "Cliente",
+            confirmadoEn: new Date().toISOString()
+          };
+        });
+        guardarJSONStorage(STORAGE_OCUPADOS, fechasOcupadas);
+        estadoMPEl.textContent = "Pago aprobado en Mercado Pago: fecha marcada como Ocupado.";
+        renderCalendario();
+      }
+    } else {
+      if (codigoRef && ordenesPendientes[codigoRef]) {
+        anularOrdenSinMarcarOcupado(
+          codigoRef,
+          `Estado de pago "${status}": no confirmado, las fechas NO se marcaron como Ocupado.`
+        );
+      } else {
+        estadoMPEl.textContent = `Estado de pago "${status}": no confirmado, las fechas NO se marcaron como Ocupado.`;
+        renderCalendario();
+      }
+    }
+  }
+
+  function sincronizarSubcontroles() {
+    subcontrolEquinoterapia.classList.toggle("visible", equinoterapiaCb.checked);
+    subcontrolPicnic.classList.toggle("visible", picnicPonysCb.checked);
+
+    if (picnicPonysCb.checked && (!personasPicnicInput.dataset.manual || personasPicnicInput.dataset.manual === "false")) {
+      personasPicnicInput.value = personasInput.value || 1;
+    }
+  }
+
+  personasPicnicInput.addEventListener("input", () => {
+    personasPicnicInput.dataset.manual = "true";
+    calcularTotal();
+  });
+
+  function actualizarEnlaceWhatsApp(codigo, cot) {
+    const mensaje = [
+      `Hola! Quiero confirmar mi cotización *${codigo}* en *Cabañas y Equinoterapia Hualqui*:`,
+      `• Nombre: ${cot.nombre}`,
+      `• Teléfono: ${cot.telefono}`,
+      `• Modalidad: ${cot.modalidadTexto}`,
+      `• Fecha: ${cot.fecha}`,
+      `• Detalle: ${cot.detalleTexto}`,
+      `• Adicionales: ${cot.extrasTexto}`,
+      `• Total estimado: ${formatoNumero(cot.total)}`,
+      `• Anticipo (30%): ${formatoNumero(cot.anticipo)} | Saldo: ${formatoNumero(cot.saldo)}`
+    ].join("\n");
+
+    btnEnviarWhatsApp.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensaje)}`;
+  }
+
+  function calcularTotal() {
+    const tipo = tipoReserva.value;
+    const noches = Math.max(1, parseInt(nochesInput.value, 10) || 1);
+    let personas = Math.max(1, parseInt(personasInput.value, 10) || 1);
+
+    if (esTipoEvento(tipo) && personas > MAX_PERSONAS_EVENTO) {
+      personas = MAX_PERSONAS_EVENTO;
+      personasInput.value = MAX_PERSONAS_EVENTO;
+    }
+
+    let baseTotal = 0;
+    let modalidadTexto = "";
+    let detalleTexto = "";
+    let extrasPorPersonas8 = 0;
+    let extrasEventoSobre30 = 0;
+
+    if (tipo === "grupo8") {
+      if (personas === 8) {
+        modalidadTexto = "Cabaña 8 Personas";
+        const tarifaNoche = piscinaQuinchoCb.checked ? 160000 : 130000;
+        baseTotal = tarifaNoche * noches;
+        detalleTexto = `8 personas ($130.000 base) · ${noches} noche(s) · ${piscinaQuinchoCb.checked ? "Con piscina y quincho" : "Sin piscina ni quincho"}`;
+      } else if (personas > 8) {
+        const extraSobre8 = personas - 8;
+        modalidadTexto = "Cabaña 8 Personas + Extras";
+        const tarifaNoche8 = piscinaQuinchoCb.checked ? 160000 : 130000;
+        extrasPorPersonas8 = extraSobre8 * 15000 * noches;
+        baseTotal = tarifaNoche8 * noches + extrasPorPersonas8;
+        detalleTexto = `8 pers. ($130.000 base) + ${extraSobre8} extra(s) × $15.000 × ${noches} noche(s)`;
+      } else {
+        modalidadTexto = "Estadía por Persona";
+        const tarifaPorPersonaNoche = piscinaQuinchoCb.checked ? 50000 : 25000;
+        baseTotal = tarifaPorPersonaNoche * personas * noches;
+        detalleTexto = `${noches} noche(s) · ${personas} persona(s) a ${formatoNumero(tarifaPorPersonaNoche)}/noche (8 pers. = $130.000)`;
+      }
+    } else if (tipo === "solo") {
+      modalidadTexto = "Estadía por Persona";
+      const tarifaPorPersonaNoche = piscinaQuinchoCb.checked ? 50000 : 25000;
+      baseTotal = tarifaPorPersonaNoche * personas * noches;
+      detalleTexto = `${noches} noche(s) · ${personas} persona(s) a ${formatoNumero(tarifaPorPersonaNoche)}/noche`;
+    } else if (esTipoEvento(tipo)) {
+      const nombresEvento = {
+        cumpleanos: "Evento Cumpleaños",
+        bautizo: "Evento Bautizo / Baby Shower",
+        matrimonio: "Evento Matrimonio"
+      };
+      modalidadTexto = nombresEvento[tipo] || "Evento";
+      const extraSobre30 = Math.max(0, personas - BASE_PERSONAS_EVENTO);
+      extrasEventoSobre30 = extraSobre30 * EXTRA_PERSONA_EVENTO;
+      baseTotal = BASE_PRECIO_EVENTO + extrasEventoSobre30;
+      detalleTexto = `${personas} pers. (base $250.000 hasta 30 · +${extraSobre30} extra(s) × $7.000 · máx. 80) · 10:00 a 20:00 hrs`;
+    } else if (tipo === "solo_actividades") {
+      modalidadTexto = "Solo Actividades";
+      baseTotal = 0;
+      detalleTexto = `Jornada actividades · ${personas} persona(s)`;
+    }
+
+    let extrasTotal = 0;
+    const extrasLista = [];
+
+    if (extrasPorPersonas8 > 0) {
+      extrasLista.push(`Adicionales >8 pers. (${formatoNumero(extrasPorPersonas8)})`);
+    }
+
+    if (extrasEventoSobre30 > 0) {
+      extrasLista.push(`Adicionales >30 pers. (${formatoNumero(extrasEventoSobre30)})`);
+    }
+
+    if (piscinaQuinchoCb.checked && tipo !== "grupo8" && tipo !== "solo") {
+      const montoPQ = 30000;
+      extrasTotal += montoPQ;
+      extrasLista.push(`Piscina y quincho (${formatoNumero(montoPQ)})`);
+    }
+
+    if (tinajaCb.checked) {
+      const montoTinaja = 40000;
+      extrasTotal += montoTinaja;
+      extrasLista.push(`Tinaja caliente (${formatoNumero(montoTinaja)})`);
+    }
+
+    if (equinoterapiaCb.checked) {
+      const horas = Math.max(1, parseInt(horasEquinoterapiaInput.value, 10) || 1);
+      const montoEq = horas * 25000;
+      extrasTotal += montoEq;
+      extrasLista.push(`Equinoterapia ${horas}h (${formatoNumero(montoEq)})`);
+    }
+
+    if (picnicPonysCb.checked) {
+      const cantPicnic = Math.max(1, parseInt(personasPicnicInput.value, 10) || 1);
+      const montoPicnic = cantPicnic * 10000;
+      extrasTotal += montoPicnic;
+      extrasLista.push(`Picnic ponys ${cantPicnic}p (${formatoNumero(montoPicnic)})`);
+    }
+
+    const totalFinal = baseTotal + extrasTotal;
+    const anticipo = Math.round(totalFinal * 0.3);
+    const saldo = Math.max(0, totalFinal - anticipo);
+
+    const totalFmt = formatoNumero(totalFinal);
+    const anticipoFmt = formatoNumero(anticipo);
+    const saldoFmt = formatoNumero(saldo);
+
+    resumenModalidad.textContent = modalidadTexto;
+    resumenDetalle.textContent = detalleTexto;
+    resumenExtras.textContent = extrasLista.length ? extrasLista.join(", ") : "Sin extras";
+    totalEl.textContent = totalFmt;
+    resumenAnticipo.textContent = anticipoFmt;
+    resumenSaldo.textContent = saldoFmt;
+    btnPrecioVisible.textContent = totalFmt;
+
+    ultimaCotizacion = {
+      nombre: nombreCliente.value.trim() || "Cliente",
+      telefono: telefonoCliente.value.trim() || "No indicado",
+      tipo,
+      modalidadTexto,
+      detalleTexto,
+      extrasTexto: extrasLista.length ? extrasLista.join(", ") : "Sin extras",
+      fecha: fechaInput.value || "Por coordinar",
+      noches,
+      personas,
+      total: totalFinal,
+      anticipo,
+      saldo
+    };
+
+    pagoTituloEl.textContent = `${ultimaCotizacion.modalidadTexto} · ${ultimaCotizacion.nombre}`;
+    pagoSubtituloEl.textContent = `Fecha: ${ultimaCotizacion.fecha} · ${ultimaCotizacion.detalleTexto}`;
+    pagoMontoTotalEl.textContent = totalFmt;
+    pagoMontoAnticipoEl.textContent = anticipoFmt;
+    pagoMontoSaldoEl.textContent = saldoFmt;
+    mpBtnAnticipoMonto.textContent = anticipoFmt;
+    mpBtnTotalMonto.textContent = totalFmt;
+
+    actualizarEnlaceWhatsApp(codigoActual, ultimaCotizacion);
+  }
+
+  [
+    nombreCliente,
+    telefonoCliente,
+    tipoReserva,
+    nochesInput,
+    personasInput,
+    piscinaQuinchoCb,
+    tinajaCb,
+    equinoterapiaCb,
+    picnicPonysCb,
+    horasEquinoterapiaInput
+  ].forEach((el) => {
+    el.addEventListener("change", () => {
+      sincronizarSubcontroles();
+      renderCalendario();
+      calcularTotal();
+    });
+    el.addEventListener("input", () => {
+      renderCalendario();
+      calcularTotal();
+    });
+  });
+
+  fechaInput.addEventListener("change", () => {
+    renderCalendario();
+    calcularTotal();
+  });
+
+  document.querySelectorAll(".btn-promo").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.dataset.promoKey;
+      picnicPonysCb.dataset.manual = "false";
+      personasPicnicInput.dataset.manual = "false";
+
+      if (key === "grupo8") {
+        tipoReserva.value = "grupo8";
+        personasInput.value = 8;
+        nochesInput.value = 1;
+        piscinaQuinchoCb.checked = false;
+        tinajaCb.checked = false;
+      } else if (key === "cumpleanos") {
+        tipoReserva.value = "cumpleanos";
+        personasInput.value = 30;
+        nochesInput.value = 1;
+        piscinaQuinchoCb.checked = false;
+      } else if (key === "bautizo") {
+        tipoReserva.value = "bautizo";
+        personasInput.value = 30;
+        nochesInput.value = 1;
+        piscinaQuinchoCb.checked = false;
+      } else if (key === "matrimonio") {
+        tipoReserva.value = "matrimonio";
+        personasInput.value = 30;
+        nochesInput.value = 1;
+        piscinaQuinchoCb.checked = false;
+      }
+
+      sincronizarSubcontroles();
+      renderCalendario();
+      calcularTotal();
+      document.getElementById("reserva-section").scrollIntoView({ behavior: "smooth" });
+    });
+  });
+
+  btnPrepararReserva.addEventListener("click", () => {
+    codigoActual = `HQ-${Math.floor(1000 + Math.random() * 9000)}`;
+    codigoReservaEl.textContent = codigoActual;
+    renderCalendario();
+    calcularTotal();
+    estadoMPEl.textContent = "";
+    document.getElementById("pagoPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+
+  async function iniciarPagoMercadoPago(tipoPago) {
+    calcularTotal();
+    if (!ultimaCotizacion || ultimaCotizacion.total <= 0) {
+      alert("Selecciona una modalidad o actividad con monto mayor a $0 para pagar.");
+      return;
+    }
+
+    const fechasSeleccionadas = obtenerFechasRango(
+      fechaInput.value,
+      parseInt(nochesInput.value, 10) || 1
+    );
+    const hayOcupada = fechasSeleccionadas.some((f) => Boolean(fechasOcupadas[f]));
+    if (hayOcupada) {
+      alert("Una o más fechas seleccionadas ya están marcadas como Ocupado. Elige otra fecha disponible.");
+      return;
+    }
+
+    const esAnticipo = tipoPago === "anticipo";
+    const montoEntero = Math.round(
+      Number(esAnticipo ? ultimaCotizacion.anticipo : ultimaCotizacion.total)
+    );
+    const tituloItem = `${esAnticipo ? "Anticipo (30%)" : "Total"} ${ultimaCotizacion.modalidadTexto} (${codigoActual})`;
+
+    ordenPendienteActivaCodigo = codigoActual;
+    ordenesPendientes[codigoActual] = {
+      codigo: codigoActual,
+      cliente: ultimaCotizacion.nombre,
+      fechas: fechasSeleccionadas,
+      monto: montoEntero,
+      estado: "pendiente",
+      creadoEn: new Date().toISOString()
+    };
+    guardarJSONStorage(STORAGE_PENDIENTES, ordenesPendientes);
+    renderCalendario();
+
+    pendienteTexto.textContent = `Orden ${codigoActual} en estado PENDIENTE (${formatoNumero(montoEntero)}). Mientras no se confirme el pago, NO se marca como Ocupado.`;
+    pendienteBox.classList.add("visible");
+
+    btnPagarAnticipoMP.disabled = true;
+    btnPagarTotalMP.disabled = true;
+    estadoMPEl.textContent = `Conectando con Mercado Pago por ${formatoNumero(montoEntero)}...`;
+
+    const urlConRef = `${URL_RETORNO}?codigoReserva=${encodeURIComponent(codigoActual)}`;
+
+    try {
+      const respuesta = await fetch(`${RENDER_SERVER_URL}${MP_ENDPOINT_PATH}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          codigoReserva: codigoActual,
+          titulo: tituloItem,
+          montoClp: montoEntero,
+          urlRetorno: urlConRef
+        })
+      });
+
+      if (!respuesta.ok) {
+        throw new Error(`HTTP ${respuesta.status}`);
+      }
+
+      const data = await respuesta.json();
+      const checkoutUrl = data.init_point || data.url || data.sandbox_init_point;
+
+      if (checkoutUrl) {
+        estadoMPEl.textContent = "Redirigiendo a Mercado Pago (pendiente hasta confirmar pago)...";
+        window.location.href = checkoutUrl;
+        return;
+      }
+
+      throw new Error("Respuesta sin URL de pago");
+    } catch (error) {
+      console.error("Error al crear preferencia en Render:", error);
+      estadoMPEl.textContent = "El servidor tardó en responder. Redirigiendo al enlace de respaldo (sigue pendiente hasta confirmar pago)...";
+      setTimeout(() => {
+        window.location.href = MP_FALLBACK_URL;
+      }, 900);
+    } finally {
+      setTimeout(() => {
+        btnPagarAnticipoMP.disabled = false;
+        btnPagarTotalMP.disabled = false;
+      }, 2500);
+    }
+  }
+
+  btnPagarAnticipoMP.addEventListener("click", () => iniciarPagoMercadoPago("anticipo"));
+  btnPagarTotalMP.addEventListener("click", () => iniciarPagoMercadoPago("total"));
+
+  btnConfirmarPagoManual.addEventListener("click", () => {
+    if (ordenPendienteActivaCodigo) {
+      confirmarOrdenYMarcarOcupado(ordenPendienteActivaCodigo);
+    }
+  });
+
+  btnNoConfirmarPago.addEventListener("click", () => {
+    if (ordenPendienteActivaCodigo) {
+      anularOrdenSinMarcarOcupado(ordenPendienteActivaCodigo);
+    }
+  });
+
+  if (!fechaInput.value) {
+    fechaInput.value = toISODateLocal(new Date());
+  }
+  sincronizarSubcontroles();
+  renderCalendario();
+  calcularTotal();
+  revisarRetornoMercadoPago();
+</script>
+</body>
+</html>
